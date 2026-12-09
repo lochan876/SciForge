@@ -218,3 +218,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SciForge local data and generated files
+
+# Raw and processed datasets
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Uploaded research papers
+papers/*.pdf
+
+# Generated experiment outputs
+experiments/runs/
+
+# Local environment variables
+.env.*
+!.env.example
