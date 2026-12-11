@@ -1,0 +1,94 @@
+# Beijing PM2.5 (Liang et al., UCI Machine Learning Repository)
+#
+# UNVERIFIED DEFINITION. Written from the public UCI description of the dataset.
+# Column spelling (e.g. "pm2.5" vs "PM2.5"), the comma delimiter and the licence
+# have to be confirmed against the downloaded CSV. UCI datasets are commonly
+# distributed as ZIP archives, which are extracted manually in Phase A.
+
+model_version: "1.0"
+dataset_id: beijing_pm25
+display_name: "Beijing PM2.5 Data"
+domain: pollution
+task_types:
+  - time_series_forecasting
+
+source:
+  provider: "UCI Machine Learning Repository"
+  url: null            # TODO(verify): exact dataset page URL
+  licence: null        # TODO(verify): UCI terms of use for this dataset
+  licence_url: null
+  citation: null
+  acquisition: manual
+  acquired_version: null   # TODO(verify): download date
+  expected_sha256: null
+
+layout:
+  pattern: "PRSA_data_2010.1.1-2014.12.31.csv"   # TODO(verify): filename in archive
+
+format: csv
+
+parsing:
+  delimiter: comma
+  encoding: utf-8
+  has_header: true
+  comment_prefix: null
+  decimal_separator: "."
+  quote_char: '"'
+  skip_blank_lines: true
+  # The dataset uses literal "NA" strings for missing measurements.
+  missing_tokens: ["", "NA", "NaN", "null"]
+
+# TODO(verify): the file has separate year/month/day/hour columns rather than a
+# single timestamp. Phase A does not synthesise a timestamp column (that is a
+# preparation-phase operation), so these fields are recorded but not yet usable
+# as a time specification.
+time: null
+
+# No feature or target column is declared. Whether pm2.5 is the target or an input
+# depends on the paper being reproduced.
+columns:
+  - name: "No"        # quoted: YAML 1.1 would otherwise parse this as boolean false
+    role: unresolved
+    dtype: int64
+    unit: null
+    required: false
+    description: "Row index as distributed."
+  - name: year
+    role: unresolved
+    dtype: int64
+    unit: null
+    required: true
+    description: "Calendar year (part of the composite time)."
+  - name: month
+    role: unresolved
+    dtype: int64
+    unit: null
+    required: true
+    description: "Calendar month (part of the composite time)."
+  - name: day
+    role: unresolved
+    dtype: int64
+    unit: null
+    required: true
+    description: "Calendar day (part of the composite time)."
+  - name: hour
+    role: unresolved
+    dtype: int64
+    unit: null
+    required: true
+    description: "Hour of day (part of the composite time)."
+
+verification:
+  source.provider: verified
+  source.url: pending
+  source.licence: pending
+  source.acquired_version: pending
+  layout: pending
+  format: pending
+  parsing: pending
+  columns: pending
+  time: pending
+
+notes:
+  - "Composite date fields cannot be used as a time column until a preparation step builds one."
+  - "Additional columns (DEWP, TEMP, PRES, cbwd, Iws, Is, Ir) are not yet declared."

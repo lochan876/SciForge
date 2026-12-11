@@ -1,0 +1,9 @@
+# --------------------------------------------
+# USGS daily values sample
+# agency_cd	site_no	datetime	value
+# --------------------------------------------
+# the following line is the real column header
+agency_cd	site_no	datetime	value
+USGS	01646500	2020-01-01	1234
+USGS	01646500	2020-01-02	1250
+USGS	01646500	2020-01-03	1199

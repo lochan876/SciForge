@@ -4,3 +4,5 @@ pydantic
 pymupdf
 pytest
 python-multipart
+pandas
+PyYAML

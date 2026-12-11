@@ -1,0 +1,72 @@
+# Jena Climate (2009-2016) — Max Planck Institute for Biogeochemistry weather station
+#
+# UNVERIFIED DEFINITION. Written from the widely mirrored 420,551-row CSV export.
+# The exact header spelling, the semicolon delimiter and the licence have to be
+# confirmed against an actual file before use.
+
+model_version: "1.0"
+dataset_id: jena_climate
+display_name: "Jena Climate (2009-2016)"
+domain: weather_climate
+task_types:
+  - time_series_forecasting
+
+source:
+  provider: "Max Planck Institute for Biogeochemistry, Jena"
+  url: null            # TODO(verify): official station data page
+  licence: null        # TODO(verify): licence / terms of use for the data export
+  licence_url: null
+  citation: null
+  acquisition: manual
+  acquired_version: null   # TODO(verify): export date
+  expected_sha256: null
+
+layout:
+  pattern: "jena_climate_2009_2016.csv"   # TODO(verify): filename of the mirror used
+
+format: csv
+
+parsing:
+  # TODO(verify): the common mirror is semicolon-separated; a comma variant exists.
+  delimiter: semicolon
+  encoding: utf-8
+  has_header: true
+  comment_prefix: null
+  decimal_separator: "."
+  quote_char: '"'
+  skip_blank_lines: true
+  missing_tokens: ["", "NA", "NaN", "null"]
+
+# TODO(verify): timestamps are local time (Europe/Berlin) and therefore repeat or
+# skip during DST transitions. No timezone conversion is ever applied implicitly.
+time:
+  column: "Date Time"
+  format: "%d.%m.%Y %H:%M:%S"    # TODO(verify): format string of the actual export
+  timezone: "Europe/Berlin"
+  frequency: "10min"
+  ordering: ascending
+# Only the timestamp is declared. The 14 weather variables are numeric columns whose
+# modelling role depends on the paper (e.g. predicting "T (degC)" from the others),
+# so no feature or target column is asserted here.
+columns:
+  - name: "Date Time"
+    role: timestamp
+    dtype: datetime64[ns]
+    unit: null
+    required: true
+    description: "Local timestamp at 10-minute resolution."
+
+verification:
+  source.provider: verified
+  source.url: pending
+  source.licence: pending
+  source.acquired_version: pending
+  layout: pending
+  format: pending
+  parsing: pending
+  columns: pending
+  time: pending
+
+notes:
+  - "Column set (p, T, Tpot, Tdew, rh, VPmax, VPact, VPdef, sh, H2OC, rho, wv, max. wv, wd, rain) must be confirmed."
+  - "Duplicate local timestamps occur when DST ends; they are reported, never removed."

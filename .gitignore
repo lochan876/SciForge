@@ -227,6 +227,10 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 
+# Dataset metadata manifests
+data/metadata/*
+!data/metadata/.gitkeep
+
 # Uploaded research papers
 papers/*.pdf
 

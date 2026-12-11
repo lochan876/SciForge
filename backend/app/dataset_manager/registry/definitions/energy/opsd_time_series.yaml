@@ -1,0 +1,77 @@
+# Open Power System Data (OPSD) — Time Series
+#
+# UNVERIFIED DEFINITION. This entry was written from public documentation of the
+# OPSD "time_series" package. It has NOT been checked against a downloaded file:
+# column names, delimiter and licence have to be confirmed by a human, and the
+# entry only becomes usable for real experiments once the fields listed under
+# `verification` are marked `verified`.
+#
+# The `time_series` package ships as a ZIP/CSV bundle with a 60-minute time index.
+# OPSD provides country-level load/generation series; which column is the modelling
+# target depends on the research paper, so NO target column is declared here.
+
+model_version: "1.0"
+dataset_id: opsd_time_series
+display_name: "Open Power System Data — Time Series"
+domain: energy
+task_types:
+  - time_series_forecasting
+
+source:
+  provider: "Open Power System Data (OPSD)"
+  url: null            # TODO(verify): exact package URL for the pinned version
+  licence: null        # TODO(verify): OPSD data licence and attribution terms
+  licence_url: null
+  citation: null
+  acquisition: manual
+  acquired_version: null   # TODO(verify): e.g. "2020-10-06"
+  expected_sha256: null
+
+layout:
+  pattern: "time_series_60min_singleindex.csv"   # TODO(verify): path inside package
+
+format: csv
+
+parsing:
+  delimiter: comma
+  encoding: utf-8
+  has_header: true
+  comment_prefix: null
+  decimal_separator: "."
+  quote_char: '"'
+  skip_blank_lines: true
+  missing_tokens: ["", "NA", "NaN", "null"]
+
+# TODO(verify): the whole time specification. OPSD time series typically provide a
+# UTC column and a local (CET/CEST) column; which one a reproduction uses matters.
+time:
+  column: utc_timestamp
+  format: "%Y-%m-%dT%H:%M:%SZ"
+  timezone: "UTC"
+  frequency: "60min"
+  ordering: ascending
+# Column roles are deliberately left unresolved. Only the timestamp is declared,
+# because the time specification must reference a declared timestamp column.
+columns:
+  - name: utc_timestamp
+    role: timestamp
+    dtype: datetime64[ns]
+    unit: null
+    required: true
+    description: "UTC timestamp of the hourly record."
+
+verification:
+  source.provider: verified     # provider name is stable and well documented
+  source.url: pending
+  source.licence: pending
+  source.acquired_version: pending
+  layout: pending
+  format: pending
+  parsing: pending
+  columns: pending
+  time: pending
+
+notes:
+  - "No target column is declared: the load/generation column depends on the paper."
+  - "OPSD bundles may distribute CSV inside a ZIP; extraction is manual in Phase A."
+  - "Some OPSD columns carry country prefixes (e.g. DE_...) that change between releases."

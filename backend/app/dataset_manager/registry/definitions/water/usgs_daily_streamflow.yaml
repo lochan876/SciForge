@@ -1,0 +1,77 @@
+# USGS Daily Streamflow (NWIS / Water Data)
+#
+# UNVERIFIED DEFINITION. Written from the documented NWIS tab-delimited export
+# format, which carries a commented header block (lines starting with '#') followed
+# by a column header and daily values. Header column names differ between the NWIS
+# and the newer Water Data exports, so the exact export used must be pinning by a
+# human before this definition is trusted.
+#
+# No target column is declared: "flow" vs "gage height" and the parameter code
+# (00060 vs 00065) depend on the study.
+
+model_version: "1.0"
+dataset_id: usgs_daily_streamflow
+display_name: "USGS Daily Streamflow"
+domain: water
+task_types:
+  - time_series_forecasting
+
+source:
+  provider: "U.S. Geological Survey (USGS, NWIS)"
+  url: null            # TODO(verify): exact service URL / export endpoint and site ids
+  licence: null        # TODO(verify): USGS data policy / public-domain statement
+  licence_url: null
+  citation: null
+  acquisition: manual
+  acquired_version: null   # TODO(verify): retrieval date
+  expected_sha256: null
+
+layout:
+  pattern: "usgs_daily_values.txt"   # TODO(verify): chosen filename of the export
+
+format: txt
+
+parsing:
+  # TODO(verify): NWIS tab-separated export uses a '#' commented preamble.
+  delimiter: tab
+  encoding: utf-8
+  has_header: true
+  comment_prefix: "#"
+  decimal_separator: "."
+  quote_char: '"'
+  skip_blank_lines: true
+  # TODO(verify): NWIS uses blanks for no-data; some exports use -999999.
+  missing_tokens: ["", "NA", "NaN", "null"]
+
+# TODO(verify): column name and format of the timestamp column in the chosen export.
+# The file covers one site, so ordering is ascending within the file.
+time:
+  column: datetime
+  format: null          # TODO(verify): e.g. "%Y-%m-%d"
+  timezone: null        # TODO(verify): NWIS daily values are local to the site
+  frequency: "1D"
+  ordering: ascending
+columns:
+  - name: datetime
+    role: timestamp
+    dtype: datetime64[ns]
+    unit: null
+    required: true
+    description: "Observation date."
+
+verification:
+  source.provider: pending    # provider text is provisional
+  source.url: pending
+  source.licence: pending
+  source.acquired_version: pending
+  layout: pending
+  format: pending
+  parsing: pending
+  columns: pending
+  time: pending
+
+notes:
+  - "Some NWIS exports put the column-name line inside the '#' preamble; Phase A
+     cannot use it as a header (header names from a definition are a later phase)."
+  - "One file currently represents one site; multi-site layouts need entity columns."
+  - "Daily values are declared local time; the timezone must be confirmed per site."
