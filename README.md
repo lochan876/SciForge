@@ -1,2 +1,2 @@
-# Paper2Reproduce
+# SciForge
 AI-powered research paper reproduction and experimentation assistant
